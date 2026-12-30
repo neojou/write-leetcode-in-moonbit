@@ -1,0 +1,33 @@
+pub fn numWaterBottles(num_bottles: Int, num_exchange: Int) -> Int {
+    if num_bottles < 0 || num_exchange <= 1 {
+	return 0
+    }
+    return num_water_bottle(num_bottles, num_exchange)
+}
+
+pub fn num_water_bottle(num_bottles: Int, num_exchange: Int) -> Int {
+    fn consume(num_empty, num_drunk) {
+        if num_empty >= num_exchange {
+	    let new_bottles = num_empty / num_exchange
+	    let rem_empty = num_empty % num_exchange
+	    consume(new_bottles + rem_empty, num_drunk + new_bottles)
+	} else {
+	    num_drunk
+	}
+    }
+    consume(num_bottles, num_bottles)
+}
+
+fn main {
+
+}
+
+test "Case 1" {
+    assert_eq(numWaterBottles(9, 3), 13)
+}
+
+test "Case 2" {
+    assert_eq(numWaterBottles(15, 4), 19)
+}
+
+
