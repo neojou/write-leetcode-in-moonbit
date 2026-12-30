@@ -1,0 +1,31 @@
+# MoonBit 建置輸出與套件快取
+_build/
+.mooncakes/
+.moonagent/
+
+# 測試覆蓋率報告
+_coverage/
+moonbit-coverage-*.txt
+bisect.coverage
+
+# WebAssembly / JavaScript 建置產物與相依套件
+*.wasm
+*.wat
+*.js.map
+node_modules/
+
+# Native 後端產生的中間檔與偵錯符號
+*.o
+*.s
+*.ll
+*.bc
+*.out
+*.exe
+*.dSYM/
+
+# macOS
+.DS_Store
+
+#IDEA
+.openidea/
+
